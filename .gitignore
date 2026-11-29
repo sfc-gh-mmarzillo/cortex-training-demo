@@ -1,0 +1,5 @@
+# Local secrets and per-user settings: never commit
+.ct_pat
+config.toml
+__pycache__/
+*.pyc

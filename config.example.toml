@@ -1,0 +1,27 @@
+# Copy to config.toml (git-ignored) and fill in your values.
+
+[snowflake]
+# Account host, e.g. "myorg-myaccount.snowflakecomputing.com" (hyphens, not underscores).
+host = "myorg-myaccount.snowflakecomputing.com"
+database = "CORTEX_TRAINING_DEMO"
+schema = "DEMO_RUN"
+# File holding a programmatic access token (PAT) for your user. Never commit it.
+pat_file = ".ct_pat"
+
+[training]
+base_model = "Qwen/Qwen3-0.6B"
+max_steps = 200
+learning_rate = 1e-5
+max_seq_len = 2048
+
+[benchmark]
+# Frontier models called through Cortex AI Gateway (model = API).
+gateway_models = { "openai-gpt-5-nano" = "chat_completions", "openai-gpt-5" = "chat_completions", "claude-sonnet-4-6" = "messages" }
+# Concurrent requests per model while scoring the holdout set.
+concurrency = 8
+# AI Credits per H200 GPU-hour (Service Consumption Table, on-demand).
+gpu_credits_per_hour = 4.80
+# USD per AI Credit, used only to print dollar figures.
+usd_per_credit = 2.00
+# Model that grades summaries; keep it different from the models being compared.
+judge_model = "llama3.3-70b"
